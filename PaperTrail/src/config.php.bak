@@ -1,0 +1,5 @@
+<?php
+// backup config - intentionally insecure for CTF
+$ssh_user = 'ctfuser';
+$ssh_pass = '06HwkD78Zb';
+?>

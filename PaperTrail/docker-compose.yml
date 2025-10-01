@@ -1,0 +1,30 @@
+services:
+  db:
+    image: mysql:5.7
+    environment:
+      MYSQL_ROOT_PASSWORD: root_password_123
+      MYSQL_DATABASE: papertrail
+    volumes:
+      - ./app/init_db.sql:/docker-entrypoint-initdb.d/init_db.sql
+    networks:
+      - papertrail_network
+
+  app:
+    build:
+      context: .
+      dockerfile: app/Dockerfile
+    ports:
+      - "8080:80"
+      - "2222:22"
+    environment:
+      MYSQL_ROOT_PASSWORD: root_password_123
+    volumes:
+      - ./flags:/flags:ro
+    depends_on:
+      - db
+    networks:
+      - papertrail_network
+
+networks:
+  papertrail_network:
+    driver: bridge
